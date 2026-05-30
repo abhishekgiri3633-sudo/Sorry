@@ -1,220 +1,628 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Shikhu ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Cutiepie | Shikhu & Abhishek 💖</title>
+    <meta name="description" content="A special, interactive apology letter from Abhishek to Shikhu. Made with love and cherry blossoms.">
+    <meta name="keywords" content="Apology Letter, Sorry, Shikhu, Abhishek, Interactive Letter, Love, Cherry Blossom">
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abhishek.github.io/for-shikhu/">
+    <meta property="og:title" content="For My Cutiepie | Shikhu & Abhishek 💖">
+    <meta property="og:description" content="A special, interactive apology letter filled with love. 🌸✨">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?auto=format&fit=crop&w=1200&h=630&q=80">
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://abhishek.github.io/for-shikhu/">
+    <meta property="twitter:title" content="For My Cutiepie | Shikhu & Abhishek 💖">
+    <meta property="twitter:description" content="A special, interactive apology letter filled with love. 🌸✨">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?auto=format&fit=crop&w=1200&h=630&q=80">
 
-body{
-background:linear-gradient(135deg,#ff9a9e,#fad0c4);
-overflow:hidden;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-}
+    <meta name="theme-color" content="#fff8f9">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff8f9;
+            --primary: #e8637a;
+            --primary-light: #fcdde3;
+            --primary-dark: #c54a5f;
+            --text-main: #3a2030;
+            --text-muted: #9b7080;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+            --shadow: 0 10px 30px rgba(232, 99, 122, 0.15);
+        }
 
-.screen{
-display:none;
-text-align:center;
-color:white;
-padding:20px;
-}
+        /* Basic Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-.active{
-display:block;
-}
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
 
-h1{
-margin-bottom:20px;
-}
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            display: grid;
+            place-items: center;
+        }
 
-button{
-padding:12px 25px;
-border:none;
-border-radius:30px;
-font-size:18px;
-cursor:pointer;
-margin:10px;
-background:white;
-color:#ff4f81;
-font-weight:bold;
-}
+        /* Ambient Background Canvas */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-.progress{
-width:250px;
-height:20px;
-background:white;
-border-radius:20px;
-overflow:hidden;
-margin:auto;
-}
+        /* Main Container: The Stage */
+        #main-stage {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 440px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            margin: auto;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
 
-.bar{
-height:100%;
-width:0%;
-background:#ff4f81;
-}
+        /* Screens Management */
+        .screen {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
 
-.heart{
-position:absolute;
-color:white;
-font-size:20px;
-animation:float 5s linear infinite;
-}
+        .screen.active {
+            display: flex;
+            animation: screen-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
 
-@keyframes float{
-0%{
-transform:translateY(100vh);
-opacity:1;
-}
-100%{
-transform:translateY(-100px);
-opacity:0;
-}
-}
+        @keyframes screen-in {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
 
-.envelope{
-width:220px;
-height:150px;
-background:#fff;
-margin:auto;
-position:relative;
-cursor:pointer;
-}
+        /* Global UI Elements */
+        .emoji-box {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
 
-.envelope:before{
-content:'';
-position:absolute;
-top:0;
-left:0;
-width:0;
-height:0;
-border-left:110px solid transparent;
-border-right:110px solid transparent;
-border-top:75px solid #ff4f81;
-transform-origin:top;
-transition:1s;
-}
+        .bobbing {
+            animation: bobbing 2s ease-in-out infinite;
+        }
 
-.envelope.open:before{
-transform:rotateX(180deg);
-}
+        @keyframes bobbing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
 
-.letter{
-display:none;
-margin-top:20px;
-font-size:18px;
-color:white;
-max-width:500px;
-}
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
 
-.show{
-display:block;
-}
-</style>
+        p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(232, 99, 122, 0.3);
+            transition: all 0.3s ease;
+            font-family: var(--font-sans);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:active { transform: scale(0.96); }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+            box-shadow: none;
+        }
+
+        /* Screen 1: Meter */
+        .meter-track {
+            width: 100%;
+            height: 16px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid var(--primary-light);
+            display: none;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width 0.1s linear;
+        }
+
+        .meter-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .meter-warning {
+            color: #d32f2f;
+            font-weight: 700;
+            margin: 15px 0;
+            display: none;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        /* Screen 2: Cards */
+        .card-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .reveal-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px dashed var(--primary-light);
+            cursor: pointer;
+            font-family: var(--font-serif);
+            transition: all 0.4s ease;
+            color: var(--text-muted);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .reveal-card.revealed {
+            border-style: solid;
+            background: var(--primary-light);
+            color: var(--text-main);
+            border-color: var(--primary);
+            cursor: default;
+            transform: scale(1.02);
+        }
+
+        /* Screen 3: Apology Box */
+        .apology-paper {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            border-left: 4px solid var(--primary);
+            box-shadow: inset 0 0 20px rgba(232, 99, 122, 0.03);
+            margin-bottom: 20px;
+            position: relative;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .apology-paper::before {
+            content: '“';
+            position: absolute;
+            top: -5px;
+            left: 10px;
+            font-size: 4rem;
+            color: var(--primary-light);
+            opacity: 0.4;
+            font-family: serif;
+        }
+
+        .choice-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+        }
+
+        #taunt-msg {
+            height: 20px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Screen 4: Celebration */
+        #celebration-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart-pulse {
+            animation: heart-pulse 1s infinite;
+        }
+
+        @keyframes heart-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+    </style>
 </head>
 <body>
+    <canvas id="ambient-canvas"></canvas>
+    <canvas id="celebration-canvas"></canvas>
 
-<div id="loading" class="screen active">
-<h1>Loading Love...</h1>
-<div class="progress">
-<div class="bar" id="bar"></div>
-</div>
-<p id="percent">0%</p>
-</div>
+    <main id="main-stage">
+        <!-- Screen 1: Cuteness Meter -->
+        <section id="screen-1" class="screen active">
+            <div class="emoji-box bobbing">🥰</div>
+            <h1>Hey Shikhu, cutiepie</h1>
+            <p>Do you even know how cute you are?</p>
+            <button id="btn-start-meter" class="btn">let's check 🥺</button>
+            
+            <div id="meter-container" class="hidden" style="width: 100%;">
+                <div class="meter-text"><span id="meter-val">0</span>%</div>
+                <div class="meter-track" id="meter-track">
+                    <div class="meter-fill" id="meter-fill"></div>
+                </div>
+                <div id="meter-warning" class="meter-warning">⚠️ WARNING: TOO CUTE TO HANDLE</div>
+                <button id="btn-to-screen-2" class="btn hidden">Continue ➔</button>
+            </div>
+        </section>
 
-<div id="question" class="screen">
-<h1>Do You Love Me? ❤️</h1>
-<button onclick="openEnvelope()">Yes 💖</button>
-<button onclick="moveButton(this)">No 😢</button>
-</div>
+        <!-- Screen 2: Hidden Message Reveals -->
+        <section id="screen-2" class="screen">
+            <div class="emoji-box">🥺</div>
+            <h1>Tap to reveal 💖</h1>
+            <p>I have a few things to say...</p>
+            
+            <div class="card-stack">
+                <div class="reveal-card" data-idx="0">🤍 Tap to read</div>
+                <div class="reveal-card" data-idx="1">🤍 Tap to read</div>
+                <div class="reveal-card" data-idx="2">🤍 Tap to read</div>
+            </div>
 
-<div id="envelopeScreen" class="screen">
-<h1>Open Your Letter 💌</h1>
+            <button id="btn-to-screen-3" class="btn hidden" style="margin-top: 30px;">See more ➔</button>
+        </section>
 
-<div class="envelope" id="env" onclick="showLetter()"></div>
+        <!-- Screen 3: The Ultimate Apology Box -->
+        <section id="screen-3" class="screen">
+            <div class="emoji-box bobbing" style="font-size: 3.5rem; margin-bottom: 10px;">🧸</div>
+            <h1 style="font-size: 1.8rem; margin-bottom: 5px;">I'm Really Sorry</h1>
+            
+            <div class="apology-paper">
+                I'm really sorry, my love. I accidentally upset the most precious and adorable person in my life — you. 🥺 Please forgive me if I hurt you or wasted even a little of your precious time. I promise I didn't mean to. 😭💖
+                <br><br>
+                <span style="display: block; text-align: right; font-weight: bold;">— With Love, Abhishek</span>
+            </div>
 
-<div class="letter" id="letter">
-<p>
-Dear Shikhu ❤️,<br><br>
+            <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 15px;">Will you forgive me? 💕</h2>
+            
+            <div class="choice-row" id="choice-row">
+                <button id="btn-yes" class="btn">Yes 🥰</button>
+                <button id="btn-no" class="btn btn-secondary">No 😤</button>
+            </div>
+            <div id="taunt-msg"></div>
+        </section>
 
-You are the most special person in my life.
-Thank you for always caring for me,
-supporting me and making my days brighter.
+        <!-- Screen 4: Celebration -->
+        <section id="screen-4" class="screen">
+            <div class="emoji-box heart-pulse">💖</div>
+            <h1>Thank you so much!</h1>
+            <p style="font-family: var(--font-serif); font-style: italic;">You just made me the happiest person ever. I promise to keep that smile on your face forever! 🌸✨</p>
+        </section>
+    </main>
 
-Every moment with you is precious.
-No matter what happens,
-you will always have a special place in my heart.
+    <script>
+        // --- Navigation ---
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(id);
+            target.classList.add('active');
+            
+            if (id === 'screen-4') startConfetti();
+        }
 
-I love you forever. ❤️
+        // --- Canvas Cherry Blossom Ambient Animation ---
+        const ambientCanvas = document.getElementById('ambient-canvas');
+        const aCtx = ambientCanvas.getContext('2d');
+        let petals = [];
 
-<br><br>
-– Abhishek
-</p>
-</div>
-</div>
+        function initAmbientCanvas() {
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+            petals = [];
+            for (let i = 0; i < 70; i++) {
+                petals.push(new Petal());
+            }
+        }
 
-<script>
+        class Petal {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * ambientCanvas.height;
+            }
 
-let progress=0;
-let bar=document.getElementById("bar");
-let percent=document.getElementById("percent");
+            reset() {
+                this.x = Math.random() * ambientCanvas.width;
+                this.y = -20;
+                this.w = 10 + Math.random() * 15;
+                this.h = 10 + Math.random() * 10;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.flip = Math.random();
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = 1 + Math.random() * 1.5;
+                this.flipSpeed = Math.random() * 0.03;
+            }
 
-let interval=setInterval(()=>{
-progress++;
-bar.style.width=progress+"%";
-percent.innerText=progress+"%";
+            draw() {
+                aCtx.save();
+                aCtx.translate(this.x + this.w / 2, this.y + this.h / 2);
+                aCtx.rotate(this.flip * Math.PI);
+                aCtx.scale(this.flip, 1);
+                aCtx.beginPath();
+                aCtx.moveTo(0, 0);
+                aCtx.bezierCurveTo(this.w / 2, -this.h / 2, this.w, this.h / 2, 0, this.h);
+                aCtx.bezierCurveTo(-this.w, this.h / 2, -this.w / 2, -this.h / 2, 0, 0);
+                aCtx.fillStyle = `rgba(252, 221, 227, ${this.opacity})`;
+                aCtx.fill();
+                aCtx.restore();
+            }
 
-if(progress>=100){
-clearInterval(interval);
+            update() {
+                this.x += this.speedX + Math.sin(this.y / 50);
+                this.y += this.speedY;
+                this.flip += this.flipSpeed;
+                if (this.y > ambientCanvas.height) this.reset();
+            }
+        }
 
-document.getElementById("loading").classList.remove("active");
-document.getElementById("question").classList.add("active");
-}
-},30);
+        function animateAmbient() {
+            aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            petals.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateAmbient);
+        }
 
-function openEnvelope(){
-document.getElementById("question").classList.remove("active");
-document.getElementById("envelopeScreen").classList.add("active");
-}
+        window.addEventListener('resize', initAmbientCanvas);
+        initAmbientCanvas();
+        animateAmbient();
 
-function showLetter(){
-document.getElementById("env").classList.add("open");
-document.getElementById("letter").classList.add("show");
-}
+        /* Developed By SahooShuvranshu */
 
-function moveButton(btn){
-btn.style.position="absolute";
-btn.style.left=Math.random()*80+"%";
-btn.style.top=Math.random()*80+"%";
-}
+        // --- Screen 1: Meter Logic ---
+        const btnStartMeter = document.getElementById('btn-start-meter');
+        const meterContainer = document.getElementById('meter-container');
+        const meterVal = document.getElementById('meter-val');
+        const meterFill = document.getElementById('meter-fill');
+        const meterTrack = document.getElementById('meter-track');
+        const meterWarning = document.getElementById('meter-warning');
+        const btnToScreen2 = document.getElementById('btn-to-screen-2');
 
-function createHeart(){
-let heart=document.createElement("div");
-heart.classList.add("heart");
-heart.innerHTML="❤️";
-heart.style.left=Math.random()*100+"vw";
-heart.style.fontSize=(Math.random()*20+10)+"px";
+        btnStartMeter.onclick = () => {
+            btnStartMeter.classList.add('hidden');
+            meterContainer.classList.remove('hidden');
+            meterTrack.style.display = 'block';
+            
+            let current = 0;
+            const target = 120;
+            const duration = 2500;
+            const start = performance.now();
 
-document.body.appendChild(heart);
+            function frame(time) {
+                const elapsed = time - start;
+                const progress = Math.min(elapsed / duration, 1);
+                current = Math.floor(progress * target);
+                
+                meterVal.innerText = current;
+                meterFill.style.width = Math.min(current, 100) + '%';
 
-setTimeout(()=>{
-heart.remove();
-},5000);
-}
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    meterWarning.style.display = 'block';
+                    btnToScreen2.classList.remove('hidden');
+                }
+            }
+            requestAnimationFrame(frame);
+        };
 
-setInterval(createHeart,300);
+        btnToScreen2.onclick = () => showScreen('screen-2');
 
-</script>
+        // --- Screen 2: Reveals Logic ---
+        const revealCards = document.querySelectorAll('.reveal-card');
+        const btnToScreen3 = document.getElementById('btn-to-screen-3');
+        const secrets = [
+            "I messed up... and I'm really sorry for that 🥺.",
+            "I promise I'll be better for you 💖.",
+            "Please forgive me... You mean so much to me 🙈."
+        ];
+        let revealsDone = 0;
 
+        revealCards.forEach((card, i) => {
+            card.onclick = () => {
+                if (card.classList.contains('revealed')) return;
+                card.innerText = secrets[i];
+                card.classList.add('revealed');
+                revealsDone++;
+                if (revealsDone === 3) btnToScreen3.classList.remove('hidden');
+            };
+        });
+
+        btnToScreen3.onclick = () => showScreen('screen-3');
+
+        // --- Screen 3: Evasion Logic ---
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const tauntArea = document.getElementById('taunt-msg');
+        const taunts = ["Really? Try again 🥺", "You sure about that? 😢", "Pretty please? 🍓"];
+        let noAttempts = 0;
+
+        function moveNo() {
+            if (noAttempts === 0) return;
+            
+            const padding = 20;
+            const yesRect = btnYes.getBoundingClientRect();
+            
+            let x, y;
+            let safe = false;
+            let attempts = 0;
+
+            while (!safe && attempts < 100) {
+                x = Math.max(padding, Math.random() * (window.innerWidth - btnNo.offsetWidth - padding));
+                y = Math.max(padding, Math.random() * (window.innerHeight - btnNo.offsetHeight - padding));
+                
+                // Define a "Keep Away" zone around the Yes button (100px padding)
+                const dangerZone = {
+                    left: yesRect.left - 100,
+                    right: yesRect.right + 100,
+                    top: yesRect.top - 100,
+                    bottom: yesRect.bottom + 100
+                };
+
+                // Check if the new coordinates are outside the danger zone
+                if (x + btnNo.offsetWidth < dangerZone.left || 
+                    x > dangerZone.right || 
+                    y + btnNo.offsetHeight < dangerZone.top || 
+                    y > dangerZone.bottom) {
+                    safe = true;
+                }
+                attempts++;
+            }
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+            btnNo.style.zIndex = '9999';
+            btnNo.style.transition = 'all 0.3s ease';
+        }
+
+        btnNo.onclick = () => {
+            if (noAttempts === 0) {
+                tauntArea.innerText = taunts[Math.floor(Math.random() * taunts.length)];
+                noAttempts++;
+            } else {
+                moveNo();
+            }
+        };
+
+        btnNo.onmouseover = () => {
+            if (noAttempts > 0) moveNo();
+        };
+
+        btnYes.onclick = () => showScreen('screen-4');
+
+        // --- Screen 4: Confetti ---
+        function startConfetti() {
+            const canvas = document.getElementById('celebration-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const bits = [];
+            const palette = ['#e8637a', '#f7c5cf', '#ffffff', '#3a2030', '#9b7080'];
+
+            for (let i = 0; i < 150; i++) {
+                bits.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    s: Math.random() * 8 + 4,
+                    c: palette[Math.floor(Math.random() * palette.length)],
+                    v: Math.random() * 3 + 2,
+                    a: Math.random() * 360,
+                    r: Math.random() * 0.2 - 0.1
+                });
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                bits.forEach(b => {
+                    ctx.save();
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate(b.a * Math.PI / 180);
+                    ctx.fillStyle = b.c;
+                    ctx.fillRect(-b.s/2, -b.s/2, b.s, b.s);
+                    ctx.restore();
+
+                    b.y += b.v;
+                    b.x += Math.sin(b.y / 40) * 2;
+                    b.a += b.r * 15;
+
+                    if (b.y > canvas.height) {
+                        b.y = -20;
+                        b.x = Math.random() * canvas.width;
+                    }
+                });
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        window.onresize = () => {
+            const c = document.getElementById('celebration-canvas');
+            if(c) {
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+            }
+        };
+    </script>
 </body>
 </html>
